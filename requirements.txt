@@ -1,3 +1,4 @@
 tkcalendar
 matplotlib
 reportlab
+ttkbootstrap

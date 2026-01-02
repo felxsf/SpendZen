@@ -1,4 +1,5 @@
-import tkinter as tk
+import ttkbootstrap as ttk
+from ttkbootstrap.constants import *
 from spendzen.database import DatabaseManager
 from spendzen.logic import ExpenseManager
 from spendzen.reports import ReportGenerator
@@ -11,15 +12,9 @@ def main():
     logic = ExpenseManager(db)
     reports = ReportGenerator(logic)
     
-    root = tk.Tk()
+    # Use ttkbootstrap Window
+    root = ttk.Window(themename="flatly")
     
-    # Set theme if available (optional)
-    try:
-        style = tk.ttk.Style()
-        style.theme_use('clam')
-    except:
-        pass
-        
     app = MainApp(root, logic, reports)
     root.mainloop()
 
